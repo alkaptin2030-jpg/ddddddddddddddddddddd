@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار المستخدم التجريبي</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .button {
+            background: #3b82f6;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 16px;
+        }
+        .button:hover {
+            background: #2563eb;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 6px;
+            background: #f3f4f6;
+        }
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .error {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>اختبار المستخدم التجريبي - Cashy Link</h1>
+        
+        <div class="status" id="status">
+            جاهز للاختبار...
+        </div>
+
+        <button class="button" onclick="testDemoUser()">
+            اختبار المستخدم التجريبي
+        </button>
+
+        <button class="button" onclick="openLoginPage()">
+            فتح صفحة تسجيل الدخول
+        </button>
+
+        <button class="button" onclick="openDashboard()">
+            فتح لوحة التحكم
+        </button>
+
+        <h3>تعليمات الاختبار:</h3>
+        <ol>
+            <li>اضغط على "فتح صفحة تسجيل الدخول"</li>
+            <li>اضغط على زر "استخدام حساب تجريبي" في الصفحة</li>
+            <li>اضغط على "تسجيل الدخول"</li>
+            <li>يجب أن يتم توجيهك إلى لوحة التحكم</li>
+        </ol>
+
+        <h3>بيانات المستخدم التجريبي:</h3>
+        <ul>
+            <li><strong>البريد الإلكتروني:</strong> test@example.com</li>
+            <li><strong>كلمة المرور:</strong> 123456</li>
+            <li><strong>الاسم:</strong> مستخدم تجريبي</li>
+            <li><strong>الدور:</strong> user</li>
+            <li><strong>الحالة:</strong> approved</li>
+        </ul>
+    </div>
+
+    <script>
+        function updateStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = 'status ' + type;
+        }
+
+        function testDemoUser() {
+            updateStatus('اختبار المستخدم التجريبي...', 'info');
+            
+            // محاكاة اختبار المستخدم التجريبي
+            setTimeout(() => {
+                const demoUser = {
+                    uid: 'demo-user-123',
+                    email: 'test@example.com',
+                    displayName: 'مستخدم تجريبي'
+                };
+                
+                const demoProfile = {
+                    id: 'demo-user-123',
+                    name: 'مستخدم تجريبي',
+                    email: 'test@example.com',
+                    role: 'user',
+                    status: 'approved',
+                    createdAt: new Date().toISOString()
+                };
+
+                // حفظ في localStorage
+                localStorage.setItem('demoUser', JSON.stringify(demoUser));
+                localStorage.setItem('demoProfile', JSON.stringify(demoProfile));
+                
+                updateStatus('✅ تم إنشاء المستخدم التجريبي بنجاح! البيانات محفوظة في localStorage', 'success');
+            }, 1000);
+        }
+
+        function openLoginPage() {
+            window.open('http://localhost:8080/user/login', '_blank');
+        }
+
+        function openDashboard() {
+            window.open('http://localhost:8080/user/dashboard', '_blank');
+        }
+
+        // فحص البيانات المحفوظة عند تحميل الصفحة
+        window.onload = function() {
+            const demoUser = localStorage.getItem('demoUser');
+            const demoProfile = localStorage.getItem('demoProfile');
+            
+            if (demoUser && demoProfile) {
+                updateStatus('✅ يوجد مستخدم تجريبي محفوظ في localStorage', 'success');
+            } else {
+                updateStatus('لا يوجد مستخدم تجريبي محفوظ', 'info');
+            }
+        };
+    </script>
+</body>
+</html>
